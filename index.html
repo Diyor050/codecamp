@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeCamp — JavaScript Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="preloader" id="preloader">
+    <div class="loader"></div>
+    <p>CodeCamp yuklanmoqda...</p>
+  </div>
+
+  <header class="header" id="header">
+    <a href="#home" class="logo">
+      <span>⚡</span>
+      CodeCamp
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#courses" class="nav-link">Courses</a>
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#pricing" class="nav-link">Pricing</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Theme toggle">🌙</button>
+      <button class="cart-btn" id="openCartBtn">
+        🛒 <span id="cartCount">0</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-content reveal">
+        <span class="eyebrow">Frontend va JavaScript uchun portfolio sayt</span>
+        <h1>
+          JavaScript bilan
+          <span id="typingText">zamonaviy sayt</span>
+          yarat.
+        </h1>
+        <p>
+          Bu loyiha GitHub portfolio uchun tayyor: search, filter, cart, dark mode,
+          accordion, modal, form validation va localStorage ishlaydi.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#courses" class="btn primary">Kurslarni ko‘rish</a>
+          <a href="#features" class="btn ghost">Nimalar bor?</a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <strong data-count="12">0</strong>
+            <span>JS mavzu</span>
+          </div>
+          <div>
+            <strong data-count="840">0</strong>
+            <span>Student</span>
+          </div>
+          <div>
+            <strong data-count="98">0</strong>
+            <span>% feedback</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-preview reveal">
+        <div class="browser-card">
+          <div class="browser-top">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="code-window">
+            <p><b>const</b> student = "Quvonchbek";</p>
+            <p><b>function</b> learnJS(topic) {</p>
+            <p>&nbsp;&nbsp;return `I learn ${topic}`;</p>
+            <p>}</p>
+            <p class="success">console.log("Portfolio ready 🚀");</p>
+          </div>
+        </div>
+
+        <div class="floating-card one">
+          <strong>Dark mode</strong>
+          <span>localStorage</span>
+        </div>
+        <div class="floating-card two">
+          <strong>Filter</strong>
+          <span>Real JS</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section courses" id="courses">
+      <div class="section-head reveal">
+        <span class="eyebrow">Courses</span>
+        <h2>JavaScript kurslari</h2>
+        <p>Search va category filter JS orqali ishlaydi.</p>
+      </div>
+
+      <div class="toolbar reveal">
+        <input type="search" id="searchInput" placeholder="Kurs qidirish..." />
+        <div class="filter-buttons" id="filterButtons">
+          <button class="filter-btn active" data-filter="all">Hammasi</button>
+          <button class="filter-btn" data-filter="basic">Basic</button>
+          <button class="filter-btn" data-filter="dom">DOM</button>
+          <button class="filter-btn" data-filter="project">Project</button>
+        </div>
+      </div>
+
+      <div class="course-grid" id="courseGrid"></div>
+    </section>
+
+    <section class="section features" id="features">
+      <div class="section-head reveal">
+        <span class="eyebrow">Features</span>
+        <h2>Saytda ishlaydigan JS funksiyalar</h2>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card reveal">
+          <span>🔎</span>
+          <h3>Search + Filter</h3>
+          <p>Kurslar nomi va kategoriyasiga qarab tez qidiriladi.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span>🛒</span>
+          <h3>Cart System</h3>
+          <p>Kursni savatchaga qo‘shish va o‘chirish mumkin.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span>🌗</span>
+          <h3>Theme Toggle</h3>
+          <p>Dark/light mode browser xotirasida saqlanadi.</p>
+        </article>
+        <article class="feature-card reveal">
+          <span>✅</span>
+          <h3>Form Validation</h3>
+          <p>Contact form bo‘sh bo‘lsa xato chiqaradi.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section pricing" id="pricing">
+      <div class="section-head reveal">
+        <span class="eyebrow">Pricing</span>
+        <h2>O‘quv rejalari</h2>
+        <p>Toggle bossang narxlar o‘zgaradi.</p>
+      </div>
+
+      <div class="billing-toggle reveal">
+        <span>Monthly</span>
+        <label class="switch">
+          <input type="checkbox" id="billingToggle" />
+          <span></span>
+        </label>
+        <span>Yearly -20%</span>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card reveal">
+          <h3>Starter</h3>
+          <p>HTML, CSS, JS basics</p>
+          <strong><span data-monthly="0" data-yearly="0">$0</span></strong>
+          <ul>
+            <li>✓ 10 ta dars</li>
+            <li>✓ Basic exercises</li>
+            <li>✓ GitHub setup</li>
+          </ul>
+          <a href="#contact" class="btn ghost">Boshlash</a>
+        </article>
+
+        <article class="price-card popular reveal">
+          <div class="popular-badge">Popular</div>
+          <h3>Pro</h3>
+          <p>Real JS projects</p>
+          <strong><span data-monthly="19" data-yearly="182">$19</span></strong>
+          <ul>
+            <li>✓ 40 ta dars</li>
+            <li>✓ 8 ta loyiha</li>
+            <li>✓ DOM + localStorage</li>
+          </ul>
+          <a href="#contact" class="btn primary">Tanlash</a>
+        </article>
+
+        <article class="price-card reveal">
+          <h3>Mentor</h3>
+          <p>Portfolio + review</p>
+          <strong><span data-monthly="49" data-yearly="470">$49</span></strong>
+          <ul>
+            <li>✓ Code review</li>
+            <li>✓ GitHub Pages</li>
+            <li>✓ Portfolio tayyorlash</li>
+          </ul>
+          <a href="#contact" class="btn ghost">Bog‘lanish</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Ko‘p so‘raladigan savollar</h2>
+      </div>
+
+      <div class="faq-list reveal" id="faqList">
+        <div class="faq-item">
+          <button>Bu loyiha GitHubga joylashadimi? <span>+</span></button>
+          <p>Ha, index.html bor. GitHub Pages orqali hosting qilib brauzerda ishlatish mumkin.</p>
+        </div>
+        <div class="faq-item">
+          <button>Bu yerda JS ishlatilganmi? <span>+</span></button>
+          <p>Ha, search, filter, cart, dark mode, modal, accordion va form validation JS bilan qilingan.</p>
+        </div>
+        <div class="faq-item">
+          <button>Responsive bormi? <span>+</span></button>
+          <p>Ha, desktop, tablet va mobile uchun media query yozilgan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="contact-card reveal">
+        <div>
+          <span class="eyebrow">Contact</span>
+          <h2>Loyiha yoqdimi?</h2>
+          <p>Formani to‘ldirsang, JS validatsiya qiladi va xabar chiqaradi.</p>
+        </div>
+
+        <form id="contactForm">
+          <input type="text" id="nameInput" placeholder="Ismingiz" />
+          <input type="email" id="emailInput" placeholder="Email" />
+          <textarea id="messageInput" placeholder="Xabaringiz"></textarea>
+          <button class="btn primary" type="submit">Yuborish</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-head">
+      <h3>Tanlangan kurslar</h3>
+      <button id="closeCartBtn">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <p>Jami: <strong id="cartTotal">$0</strong></p>
+      <button class="btn primary full" id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="toast" id="toast">Xabar</div>
+
+  <script src="./js/script.js"></script>
+</body>
+</html>
